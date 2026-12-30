@@ -1,0 +1,62 @@
+<template>
+  <style>
+      @font-face { font-family: "Noto Serif KR"; font-weight: 700; src: url("assets/fonts/noto-serif-kr-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Noto Serif KR"; font-weight: 700; src: url("assets/fonts/noto-serif-kr-korean-700-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      #root { position: absolute; inset: 0; overflow: hidden; color: #fff8ec; font-family: "Noto Serif KR"; font-weight: 700; word-break: keep-all; }
+      #scrim { position: absolute; left: -300px; bottom: -330px; width: 1700px; height: 860px; opacity: 0; background: radial-gradient(ellipse at center, rgba(10,6,2,.66), rgba(10,6,2,0) 68%); }
+      .line { position: absolute; left: 120px; bottom: 112px; font-size: 76px; line-height: 1.38; letter-spacing: .01em; text-shadow: 0 2px 34px rgba(12,6,0,.62), 0 1px 5px rgba(12,6,0,.5); }
+      .line div { opacity: 0; }
+      #food { position: absolute; left: 122px; bottom: 226px; height: 56px; width: 400px; font-size: 46px; line-height: 1.3; }
+      #food div { position: absolute; left: 0; bottom: 0; white-space: nowrap; opacity: 0; color: #ffe3b4; text-shadow: 0 1px 22px rgba(12,6,0,.9), 0 1px 5px rgba(12,6,0,.8); }
+      #end { position: absolute; left: 0; right: 0; top: 390px; text-align: center; text-shadow: 0 2px 60px rgba(0,0,0,.65), 0 1px 8px rgba(0,0,0,.4); }
+      #end-seoul { font-size: 236px; line-height: 1; letter-spacing: .16em; margin-right: -.16em; }
+      #end-seoul span { display: inline-block; opacity: 0; }
+      #end-cta { font-size: 78px; line-height: 1.3; margin-top: 44px; letter-spacing: .04em; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="titles" data-width="1920" data-height="1080" data-duration="49.5">
+    <div id="scrim" data-layout-ignore></div>
+    <div class="line" id="t-1"><div>서울, 하루면 충분히 반한다</div></div>
+    <div class="line" id="t-2"><div>1395년, 경복궁이 문을 연 해</div></div>
+    <div class="line" id="t-3"><div>봄, 벚꽃 아래에서</div></div>
+    <div class="line" id="t-4"><div>여름, 연꽃 곁에서</div></div>
+    <div class="line" id="t-5"><div>가을, 단풍 속에서</div></div>
+    <div class="line" id="t-6"><div>천천히 걸을수록</div><div>더 많이 보이는 북촌 골목</div></div>
+    <div class="line" id="t-7"><div>해가 져도</div><div>서울은 끝나지 않는다</div></div>
+    <div class="line" id="t-8"><div>한 입마다, 서울</div></div>
+    <div class="line" id="t-9"><div>서울의 밤은</div></div>
+    <div class="line" id="t-10"><div>이제부터</div></div>
+    <div class="line" id="t-11"><div>밤이 되면</div><div>소원도 빛이 된다</div></div>
+    <div id="food"><div id="fd-1">비빔밥</div><div id="fd-2">김밥</div><div id="fd-3">떡볶이</div><div id="fd-4">치킨</div><div id="fd-5">삼겹살</div><div id="fd-6">빙수</div></div>
+    <div id="end"><div id="end-seoul"><span>S</span><span>E</span><span>O</span><span>U</span><span>L</span></div><div id="end-cta">지금, 서울로</div></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      /* [글자, 나타나는 시각, 사라진 시각] */
+      [
+        ["#t-1", 1.7, 4.5],
+        ["#t-2", 8.3, 9.95],
+        ["#t-3", 10.55, 12.0],
+        ["#t-4", 12.45, 13.85],
+        ["#t-5", 14.55, 15.95],
+        ["#t-6", 16.8, 19.5],
+        ["#t-7", 20.7, 23.85],
+        ["#t-8", 24.12, 27.92],
+        ["#t-9", 28.5, 29.85],
+        ["#t-10", 30.0, 31.55],
+        ["#t-11", 33.4, 37.4]
+      ].forEach(([q, a, b]) => {
+        tl.to("#scrim", { opacity: 1, duration: 0.45 }, a - 0.1);
+        tl.to("#scrim", { opacity: 0, duration: 0.3 }, b - 0.3);
+        tl.fromTo(q + " div", { opacity: 0, filter: "blur(9px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, stagger: 0.3, ease: "power2.out" }, a);
+        tl.to(q + " div", { opacity: 0, filter: "blur(6px)", duration: 0.26, ease: "power1.in" }, b - 0.26);
+      });
+      /* 음식 이름: 접시가 바뀌는 박자에 함께 바뀐다 */
+      [[24, 25], [25, 25.5], [25.5, 26], [26, 26.5], [26.5, 27], [27, 27.95]].forEach(([a, b], i) => { tl.set("#fd-" + (i + 1), { opacity: 1 }, a); tl.set("#fd-" + (i + 1), { opacity: 0 }, b); });
+      tl.fromTo("#end-seoul span", { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.9, stagger: 0.14, ease: "power2.out" }, 42.8);
+      tl.fromTo("#end-cta", { opacity: 0, filter: "blur(9px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power2.out" }, 45);
+      tl.to("#end", { opacity: 0, duration: 0.9, ease: "power1.in" }, 48.5);
+      window.__timelines["titles"] = tl;
+    })();
+  </script>
+</template>

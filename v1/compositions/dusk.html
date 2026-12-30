@@ -1,0 +1,31 @@
+<template>
+  <style>
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      @font-face { font-family: "Noto Serif KR"; font-weight: 700; src: url("assets/fonts/noto-serif-kr-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Noto Serif KR"; font-weight: 700; src: url("assets/fonts/noto-serif-kr-korean-700-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: #14110f; }
+      #dk-gl { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      #dk-text { position: absolute; left: 96px; top: 120px; font: 700 96px/1.35 "Noto Serif KR"; color: #fff; text-shadow: 0 2px 40px rgba(30,5,20,.55); }
+  </style>
+  <div id="root" data-composition-id="dusk" data-width="1920" data-height="1080">
+    <canvas id="dk-gl" width="1920" height="1080" data-layout-ignore></canvas>
+    <div id="dk-text"><div>해가 져도</div><div>서울은 끝나지 않는다</div></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true }), r = FX.renderer(document.getElementById("dk-gl")), flow = FX.flow(r), S = FX.smooth;
+      let X = null;
+      const draw = (t) => {
+        if (!X) return; r.clear();
+        if (t < 2.4) flow({ a: X[0], b: X[1], m: S(1.0, 2.1, t), za: 1 + 0.05 * t, zb: 1.02 + 0.03 * t, fa: t * 0.55, fb: t * 0.25, dir: [0.1, 1] });
+        else flow({ a: X[1], b: X[2], m: S(2.7, 3.5, t), za: 1.02 + 0.03 * t, zb: 1 + 0.05 * (t - 2), fa: t * 0.25, dim: 1.02 + 0.3 * S(2.7, 3.6, t), dir: [0.6, -1] });
+      };
+      const again = FX.clock(tl, 4, draw);
+      FX.ready("dusk", Promise.all(["redsky", "dusk", "nightroad"].map((n) => FX.load("assets/photos/" + n + ".jpg"))).then((a) => { X = a; again(); }));
+      tl.fromTo("#dk-text div", { opacity: 0, filter: "blur(18px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, stagger: 0.55, ease: "power3.out" }, 0.35);
+      tl.to("#dk-text", { opacity: 0, filter: "blur(10px)", duration: 0.2 }, 3.75);
+      window.__timelines["dusk"] = tl;
+    })();
+  </script>
+</template>

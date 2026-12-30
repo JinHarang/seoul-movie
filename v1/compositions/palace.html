@@ -1,0 +1,42 @@
+<template>
+  <style>
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      @font-face { font-family: "Noto Serif KR"; font-weight: 700; src: url("assets/fonts/noto-serif-kr-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Noto Serif KR"; font-weight: 700; src: url("assets/fonts/noto-serif-kr-korean-700-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: #14110f; }
+      #pl-cam, #pl-sky, #pl-title, #pl-cut { position: absolute; }
+      #pl-cam { inset: 0; }
+      #pl-sky, #pl-cut { left: -30px; top: -84px; width: 1980px; height: 1320px; }
+      #pl-title { left: 0; top: 26px; width: 1920px; text-align: center; font: 400 505px/1 "Black Han Sans"; color: #f4ebdd; letter-spacing: 4px; white-space: nowrap; }
+      #pl-title span { display: inline-block; }
+      #pl-shade { position: absolute; inset: auto 0 0 0; height: 420px; background: linear-gradient(to top, rgba(20,17,15,.86), rgba(20,17,15,0)); }
+      #pl-line { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font: 400 104px/1.1 "Black Han Sans"; color: #fff; }
+      #pl-line span { display: inline-block; margin: 0 14px; }
+      #pl-dark { position: absolute; inset: 0; background: #14110f; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="palace" data-width="1920" data-height="1080">
+    <div id="pl-cam">
+      <img id="pl-sky" src="assets/photos/palace_sky.jpg" alt="" />
+      <div id="pl-title" data-layout-allow-overflow data-layout-allow-occlusion><span data-layout-allow-occlusion>S</span><span data-layout-allow-occlusion>E</span><span data-layout-allow-occlusion>O</span><span data-layout-allow-occlusion>U</span><span data-layout-allow-occlusion>L</span></div>
+      <img id="pl-cut" src="assets/photos/palace_cut.webp" alt="" data-layout-allow-overflow />
+    </div>
+    <div id="pl-shade"></div>
+    <div id="pl-line"><span>서울,</span><span>하루면</span><span>충분히</span><span>반한다</span></div>
+    <div id="pl-dark"></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true }), O = "988px 985px";
+      tl.fromTo("#pl-title span", { y: 190 }, { y: 0, duration: 1.3, stagger: 0.09, ease: "expo.out" }, 0);
+      tl.fromTo("#pl-sky", { scale: 1.02, transformOrigin: O }, { scale: 1.05, duration: 4.6, ease: "none" }, 0);
+      tl.fromTo("#pl-cut", { scale: 1, transformOrigin: O }, { scale: 1.075, duration: 4.6, ease: "none" }, 0);
+      tl.fromTo("#pl-line span", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, stagger: 0.25, ease: "power2.out" }, 1.0);
+      tl.to("#pl-line", { opacity: 0, filter: "blur(10px)", duration: 0.22 }, 4.4);
+      tl.to("#pl-shade", { opacity: 0, duration: 0.4 }, 4.5);
+      tl.fromTo("#pl-cam", { scale: 1, transformOrigin: O }, { scale: 15, duration: 1.38, ease: "power3.in" }, 4.6);
+      tl.fromTo("#pl-dark", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.in" }, 5.56);
+      window.__timelines["palace"] = tl;
+    })();
+  </script>
+</template>

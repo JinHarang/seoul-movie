@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>서울, 하루면 충분히 반한다</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/three.bundle.js"></script>
+    <script src="assets/vendor/swiper-bundle.min.js"></script>
+    <script src="assets/js/fx.js"></script>
+    <link rel="stylesheet" href="assets/vendor/swiper-min-structure.css" />
+    <style>
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      @font-face { font-family: "Noto Serif KR"; font-weight: 700; src: url("assets/fonts/noto-serif-kr-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Noto Serif KR"; font-weight: 700; src: url("assets/fonts/noto-serif-kr-korean-700-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #14110f; }
+      #main { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #14110f; word-break: keep-all; }
+      /* HyperFrames 카탈로그: vignette */
+      #hf-vignette { position: absolute; inset: 0; pointer-events: none; z-index: 90; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .38) 100%); }
+      /* HyperFrames 카탈로그: grain-overlay (반복 횟수를 영상 길이로 제한) */
+      #grain-overlay { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 100; }
+      @keyframes hf-grain-noise { 0%, 100% { transform: translate(0, 0); } 10% { transform: translate(-5%, -5%); } 20% { transform: translate(-10%, 5%); } 30% { transform: translate(5%, -10%); } 40% { transform: translate(-5%, 15%); } 50% { transform: translate(-10%, 5%); } 60% { transform: translate(15%, 0); } 70% { transform: translate(0, 10%); } 80% { transform: translate(-15%, 0); } 90% { transform: translate(10%, 5%); } }
+      #grain-overlay .grain-texture { position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; opacity: .07; animation: hf-grain-noise .5s steps(1) 99 both;
+        background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="49.5" data-width="1920" data-height="1080">
+      <div id="palace" class="clip" data-composition-id="palace" data-composition-src="compositions/palace.html" data-start="0" data-duration="6" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="gate" class="clip" data-composition-id="gate" data-composition-src="compositions/gate.html" data-start="6" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 2"></div>
+      <div id="seasons" class="clip" data-composition-id="seasons" data-composition-src="compositions/seasons.html" data-start="10" data-duration="6" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 3"></div>
+      <div id="alley" class="clip" data-composition-id="alley" data-composition-src="compositions/alley.html" data-start="16" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 4"></div>
+      <div id="dusk" class="clip" data-composition-id="dusk" data-composition-src="compositions/dusk.html" data-start="20" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 5"></div>
+      <div id="taste" class="clip" data-composition-id="taste" data-composition-src="compositions/taste.html" data-start="24" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 6"></div>
+      <div id="rush" class="clip" data-composition-id="rush" data-composition-src="compositions/rush.html" data-start="28" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 7"></div>
+      <div id="lantern" class="clip" data-composition-id="lantern" data-composition-src="compositions/lantern.html" data-start="32" data-duration="7" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 8"></div>
+      <div id="finale" class="clip" data-composition-id="finale" data-composition-src="compositions/finale.html" data-start="39" data-duration="10.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 9"></div>
+      <div id="organic-light-leak-overlay" class="clip" data-composition-id="organic-light-leak-overlay" data-composition-src="compositions/organic-light-leak-overlay.html" data-start="10.4" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 60; opacity: .5; mix-blend-mode: screen"></div>
+      <div id="hf-vignette" data-layout-ignore></div>
+      <div id="grain-overlay" data-layout-ignore><div class="grain-texture"></div></div>
+      <audio id="music" src="assets/audio/music.wav" data-start="0" data-duration="49.4" data-track-index="2" data-volume="0.8"></audio>
+      <audio id="whoosh-dive" src="assets/audio/whoosh.wav" data-start="3.55" data-duration="2.6" data-track-index="3" data-volume="1.6" data-fade-in="0.6" data-fade-out="0.35"></audio>
+      <audio id="sw-gate" src="assets/audio/sw1.wav" data-start="7.72" data-duration="0.19" data-track-index="3" data-volume="0.35" ></audio>
+      <audio id="sw-taste-out" src="assets/audio/sw2.wav" data-start="27.8" data-duration="0.18" data-track-index="3" data-volume="0.4" ></audio>
+      <audio id="whoosh-rush" src="assets/audio/whoosh.wav" data-start="29.55" data-duration="2.6" data-track-index="3" data-volume="1.7" data-fade-in="0.5" data-fade-out="0.4"></audio>
+      <audio id="fw-1" src="assets/audio/fw2.wav" data-start="39.15" data-duration="2.4" data-track-index="3" data-volume="0.95" ></audio>
+      <audio id="fw-2" src="assets/audio/fw1.wav" data-start="40.65" data-duration="1.2" data-track-index="3" data-volume="0.8" ></audio>
+      <audio id="fw-3" src="assets/audio/fw3.wav" data-start="41.98" data-duration="1.35" data-track-index="3" data-volume="0.6" ></audio>
+      <audio id="fw-4" src="assets/audio/fw2.wav" data-start="45.7" data-duration="2.4" data-track-index="3" data-volume="0.8" ></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 49.5 }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

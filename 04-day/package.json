@@ -1,0 +1,11 @@
+{
+  "name": "seoul-l",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.82 preview",
+    "check": "npx --yes hyperframes@0.10.82 check",
+    "render": "npx --yes hyperframes@0.10.82 render --fps 60 --quality high --variables-file render.vars.json",
+    "share": "npx --yes hyperframes@0.10.82 share"
+  }
+}

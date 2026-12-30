@@ -1,0 +1,23 @@
+<template>
+  <style>
+      #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+      #stage-gl { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      #stage-font { position: absolute; left: 0; top: 0; opacity: 0; font: 700 20px "Noto Serif KR"; }
+  </style>
+  <div id="root" data-composition-id="stage" data-width="1920" data-height="1080" data-duration="49.5">
+    <canvas id="stage-gl" width="1920" height="1080" data-layout-ignore></canvas>
+  </div>
+  <script>
+    (() => {
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const tl = gsap.timeline({ paused: true }), film = WORLD.createFilm(document.getElementById("stage-gl"), Math.max(1, Math.round(+vars.samples || 4)), 60);
+      let cur = 0, drawn = -1, ok = false;
+      const draw = () => { if (ok && cur !== drawn) { drawn = cur; film.render(cur); } };
+      const clock = { get t() { return cur; }, set t(v) { cur = v; draw(); } };
+      tl.fromTo(clock, { t: 0 }, { t: 49.5, duration: 49.5, ease: "none" }, 0);
+      const built = document.fonts.load('700 100px "Noto Serif KR"', "SEOUL").then(() => SHOTS.build(film)).then(() => { ok = true; draw(); });
+      window.__hf = window.__hf || {}; (window.__hf.buildReady = window.__hf.buildReady || {}).stage = built;
+      window.__timelines["stage"] = tl;
+    })();
+  </script>
+</template>

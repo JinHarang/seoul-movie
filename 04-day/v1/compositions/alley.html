@@ -1,0 +1,41 @@
+<template>
+  <style>
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      @font-face { font-family: "Noto Serif KR"; font-weight: 700; src: url("assets/fonts/noto-serif-kr-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Noto Serif KR"; font-weight: 700; src: url("assets/fonts/noto-serif-kr-korean-700-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: #14110f; }
+      #al-main { position: absolute; left: 0; top: -100px; width: 1920px; height: 1280px; }
+      .al-pane { position: absolute; top: 0; width: 640px; height: 1080px; overflow: hidden; }
+      .al-pane img { position: absolute; left: -90px; top: 0; width: 820px; height: 1093px; }
+      #al-l { left: 0; border-right: 14px solid #3a241a; } #al-r { left: 1280px; border-left: 14px solid #3a241a; }
+      #al-tint { position: absolute; inset: 0; background: rgba(20,17,15,.5); opacity: 0; }
+      #al-text { position: absolute; left: 640px; width: 640px; top: 392px; text-align: center; font: 700 68px/1.45 "Noto Serif KR"; color: #fff; text-shadow: 0 2px 30px rgba(10,10,10,.6); }
+      #al-text div { white-space: nowrap; }
+      #al-sun { position: absolute; inset: 0; }
+      #al-sun img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  </style>
+  <div id="root" data-composition-id="alley" data-width="1920" data-height="1080">
+    <img id="al-main" src="assets/photos/alley.jpg" alt="" />
+    <div id="al-tint"></div>
+    <div class="al-pane" id="al-l" data-layout-allow-overflow><img src="assets/photos/hanok.jpg" alt="" /></div>
+    <div class="al-pane" id="al-r" data-layout-allow-overflow><img src="assets/photos/bukchon.jpg" alt="" /></div>
+    <div id="al-text"><div>천천히 걸을수록</div><div>더 많이 보이는</div><div>북촌 골목</div></div>
+    <div id="al-sun" data-layout-ignore><img src="assets/photos/redsky.jpg" alt="" /></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#al-main", { scale: 1, transformOrigin: "42% 45%" }, { scale: 1.12, duration: 4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#al-tint", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0.35);
+      tl.fromTo("#al-l", { yPercent: -102 }, { yPercent: 0, duration: 1.0, ease: "expo.out" }, 0.5);
+      tl.fromTo("#al-r", { yPercent: 102 }, { yPercent: 0, duration: 1.0, ease: "expo.out" }, 0.75);
+      tl.fromTo(".al-pane img", { scale: 1.16 }, { scale: 1.02, duration: 3.5, ease: "power2.out" }, 0.5);
+      tl.fromTo("#al-text div", { opacity: 0, filter: "blur(18px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, stagger: 0.28, ease: "power3.out" }, 0.85);
+      tl.to("#al-text", { opacity: 0, filter: "blur(10px)", duration: 0.2 }, 3.25);
+      tl.fromTo("#al-sun", { clipPath: "inset(1080px 640px 0px 640px)" }, { clipPath: "inset(0px 640px 0px 640px)", duration: 0.38, ease: "power3.out" }, 3.15);
+      tl.fromTo("#al-sun", { clipPath: "inset(0px 640px 0px 640px)" }, { immediateRender: false, clipPath: "inset(0px 0px 0px 0px)", duration: 0.42, ease: "power3.inOut" }, 3.54);
+      window.__timelines["alley"] = tl;
+    })();
+  </script>
+</template>

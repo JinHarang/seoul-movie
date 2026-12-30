@@ -1,0 +1,56 @@
+<template>
+  <style>
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      @font-face { font-family: "Noto Serif KR"; font-weight: 700; src: url("assets/fonts/noto-serif-kr-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Noto Serif KR"; font-weight: 700; src: url("assets/fonts/noto-serif-kr-korean-700-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: #14110f; }
+      #gt-photo, #gt-doors, #gt-mask { position: absolute; inset: 0; }
+      #gt-photo { overflow: hidden; }
+      #gt-world { position: absolute; left: 0; top: -100px; width: 1920px; height: 1280px; }
+      #gt-world img { position: absolute; inset: 0; width: 1920px; height: 1280px; }
+      #gt-year { position: absolute; left: 84px; top: 168px; font: 400 400px/1 "Black Han Sans"; color: #f4ebdd; letter-spacing: -6px; white-space: nowrap; }
+      #gt-line { position: absolute; left: 96px; bottom: 96px; font: 700 72px/1.3 "Noto Serif KR"; color: #fff; text-shadow: 0 2px 26px rgba(10,20,30,.75); }
+      #gt-doors { perspective: 2200px; }
+      .gt-door { position: absolute; top: 0; width: 960px; height: 1080px; overflow: hidden; backface-visibility: visible; }
+      .gt-door img { position: absolute; top: -100px; width: 1920px; height: 1280px; }
+      #gt-dl { left: 0; } #gt-dr { left: 960px; } #gt-dl img { left: 0; } #gt-dr img { left: -960px; }
+      .gt-door i { position: absolute; top: 0; bottom: 0; width: 20px; background: #5e1512; } #gt-dl i { right: 0; } #gt-dr i { left: 0; }
+  </style>
+  <div id="root" data-composition-id="gate" data-width="1920" data-height="1080">
+    <div id="gt-photo"><div id="gt-world">
+      <img id="gt-sky" src="assets/photos/gwanghwamun_sky.jpg" alt="" />
+      <div id="gt-year" data-layout-allow-occlusion data-layout-allow-overflow>1395</div>
+      <img id="gt-cut" src="assets/photos/gwanghwamun_cut.webp" alt="" />
+    </div></div>
+    <div id="gt-line">경복궁이 문을 연 해</div>
+    <div id="gt-doors">
+      <div class="gt-door" id="gt-dl"><img src="assets/photos/dancheong.jpg" alt="" /><i></i></div>
+      <div class="gt-door" id="gt-dr"><img src="assets/photos/dancheong.jpg" alt="" /><i></i></div>
+    </div>
+    <svg id="gt-mask" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-ignore>
+      <mask id="gt-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><rect width="1920" height="1080" fill="#fff" />
+        <g id="gt-glyph"><text x="960" y="872" text-anchor="middle" font-family="Black Han Sans" font-size="1020" fill="#000">궁</text></g></mask>
+      <rect id="gt-ink" width="1920" height="1080" fill="#14110f" mask="url(#gt-m)" />
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#gt-glyph", { scale: 0.25, svgOrigin: "960 540" }, { scale: 1.2, duration: 0.7, ease: "expo.out" }, 0);
+      tl.fromTo(".gt-door img", { scale: 1.35 }, { scale: 1.02, duration: 1.7, ease: "power2.out" }, 0);
+      tl.to("#gt-glyph", { scale: 46, duration: 0.85, ease: "power3.in" }, 0.9);
+      tl.set("#gt-mask", { opacity: 0 }, 1.75);
+      tl.fromTo(".gt-door i", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 1.7);
+      tl.fromTo("#gt-dl", { rotationY: 0, transformOrigin: "0% 50%" }, { rotationY: -100, duration: 0.95, ease: "power2.inOut" }, 1.72);
+      tl.fromTo("#gt-dr", { rotationY: 0, transformOrigin: "100% 50%" }, { rotationY: 100, duration: 0.95, ease: "power2.inOut" }, 1.72);
+      tl.set("#gt-doors", { opacity: 0 }, 2.68);
+      tl.fromTo("#gt-world", { scale: 1.3, transformOrigin: "50% 50%" }, { scale: 1.08, duration: 1.7, ease: "power3.out" }, 1.75);
+      tl.fromTo("#gt-year", { y: 330 }, { y: 0, duration: 0.8, ease: "expo.out" }, 1.95);
+      tl.fromTo("#gt-line", { opacity: 0, filter: "blur(18px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 2.1);
+      tl.to("#gt-line", { opacity: 0, filter: "blur(10px)", duration: 0.15 }, 3.8);
+      tl.to("#gt-year", { y: 700, duration: 0.36, ease: "power3.in" }, 3.6);
+      window.__timelines["gate"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,50 @@
+<template>
+  <style>
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      @font-face { font-family: "Noto Serif KR"; font-weight: 700; src: url("assets/fonts/noto-serif-kr-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Noto Serif KR"; font-weight: 700; src: url("assets/fonts/noto-serif-kr-korean-700-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      #root { position: absolute; inset: 0; overflow: hidden; background: #14110f; }
+      #ss-gl { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      .ss-word { position: absolute; left: 96px; bottom: 60px; color: #fff; text-shadow: 0 6px 60px rgba(10,10,10,.45); }
+      .ss-word b { display: block; font: 400 430px/.95 "Black Han Sans"; }
+      .ss-word em { display: block; font: 700 80px/1.3 "Noto Serif KR"; text-shadow: 0 2px 22px rgba(10,10,10,.8); font-style: normal; margin-top: 14px; }
+      .ss-word { opacity: 0; }
+      #ss-scrim { position: absolute; left: 0; bottom: 0; width: 1200px; height: 420px; background: radial-gradient(ellipse at 20% 100%, rgba(12,10,8,.62), rgba(12,10,8,0) 70%); }
+  </style>
+  <div id="root" data-composition-id="seasons" data-width="1920" data-height="1080">
+    <canvas id="ss-gl" width="1920" height="1080" data-layout-ignore></canvas>
+    <div id="ss-scrim" data-layout-ignore></div>
+    <div class="ss-word" id="ss-1"><b>봄</b><em>벚꽃 아래에서</em></div>
+    <div class="ss-word" id="ss-2"><b>여름</b><em>연꽃 곁에서</em></div>
+    <div class="ss-word" id="ss-3"><b>가을</b><em>단풍 속에서</em></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true }), r = FX.renderer(document.getElementById("ss-gl"));
+      const flow = FX.flow(r), pet = FX.petals(r, 320), S = FX.smooth;
+      let X = null;
+      const draw = (t) => {
+        if (!X) return; r.clear();
+        const z = (a) => 1.03 + 0.075 * Math.max(0, t - a) / 2;
+        if (t < 1.4) flow({ a: X[0], b: X[1], m: S(0, 0.6, t), za: 1.08, zb: z(0), dir: [1, 0.4] });
+        else if (t < 3.4) flow({ a: X[1], b: X[2], m: S(1.75, 2.3, t), za: z(0), zb: z(2), dir: [-0.6, 1] });
+        else if (t < 5) flow({ a: X[2], b: X[3], m: S(3.75, 4.3, t), za: z(2), zb: z(4), dir: [1, -0.6] });
+        else flow({ a: X[3], b: X[4], m: S(5.4, 5.96, t), za: z(4), zb: 1, dir: [0.2, -1] });
+        const fall = t > 3.0, c = fall ? ["#d8261c", "#ff7a2a"] : ["#ffd3da", "#fff3f0"];
+        const op = fall ? S(3.75, 4.2, t) * (1 - S(5.35, 5.8, t)) : S(0, 0.45, t) * (1 - S(1.8, 2.5, t));
+        if (op > 0.002) pet({ t: t + 3, leaf: fall ? 1 : 0, op, c1: c[0], c2: c[1] });
+      };
+      const again = FX.clock(tl, 6, draw);
+      FX.ready("seasons", Promise.all(["gwanghwamun", "blossom", "lotus", "maple", "alley"].map((n) => FX.load("assets/photos/" + n + ".jpg"))).then((a) => { X = a; again(); }));
+      [["#ss-1", 0.4, 1.8], ["#ss-2", 2.2, 3.8], ["#ss-3", 4.15, 5.55]].forEach(([q, a, b], i) => {
+        tl.fromTo(q, { opacity: 0 }, { opacity: 1, duration: 0.12 }, a);
+        tl.fromTo(q + " b", { clipPath: "inset(0% 0% 100% 0%)", y: -60 }, { clipPath: "inset(0% 0% -5% 0%)", y: 0, duration: 0.45, ease: "expo.out" }, a);
+        tl.fromTo(q + " em", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, a + 0.12);
+        tl.fromTo("#ss-scrim", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: i === 0 }, a); tl.to("#ss-scrim", { opacity: 0, duration: 0.2 }, b - 0.2);
+        tl.to(q, { opacity: 0, filter: "blur(14px)", duration: 0.2, ease: "power2.in" }, b - 0.2);
+      });
+      window.__timelines["seasons"] = tl;
+    })();
+  </script>
+</template>

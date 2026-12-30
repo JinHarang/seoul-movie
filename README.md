@@ -1,4 +1,4 @@
-# 서울 이야기 (seoul-films)
+# 서울 이야기 (seoul-movie)
 
 서울을 네 가지 방식으로 담은 영상입니다. 1~3편은 3D로 그렸고, 4편은 실제 사진 속을 걷습니다. 1920×1080, 60fps. 연습용입니다.
 
@@ -40,4 +40,4 @@ source env.sh && cd 01-popup && hf check && hf render --fps 60 --crf 18 --browse
 - 3편은 실제 지형과 역사를 바탕으로 한 연출입니다. 건물 배치와 길, 일부 사건의 시점은 실제와 다를 수 있습니다. 확인하지 못한 내용은 [CREDITS.md](CREDITS.md)에 적었습니다.
 - 4편의 사진(Wikimedia Commons)과 음악·효과음(OpenGameArt)은 모두 CC0이고, 원작자는 [04-day/CREDITS.md](04-day/CREDITS.md)에 있습니다.
 
-4편은 seoul-movie 저장소에 있던 것을 이력과 함께 옮겨 왔습니다.
+처음에는 1~3편과 4편이 다른 저장소에 있었고, 이력을 그대로 살려 여기로 합쳤습니다.

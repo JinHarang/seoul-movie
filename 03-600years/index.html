@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>600년의 한 자리</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      @font-face { font-family: "Gowun Batang"; font-weight: 700; src: url("assets/fonts/gowun-batang-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Gowun Batang"; font-weight: 700; src: url("assets/fonts/gowun-batang-korean-700-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #141a30; }
+      #main { position: relative; width: 1920px; height: 1080px; overflow: hidden; word-break: keep-all; }
+      #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .line { position: absolute; color: #fff8ea; font: 700 60px/1.45 "Gowun Batang"; text-shadow: 0 2px 4px rgba(10, 8, 20, .55), 0 6px 34px rgba(10, 8, 20, .6); }
+      .line span { display: inline-block; }
+      .line { left: 480px; bottom: 124px; font-size: 52px; line-height: 1.3; }
+      #year { position: absolute; left: 118px; bottom: 96px; z-index: 3; font: 400 150px/1 "Black Han Sans"; color: #fff8ea; font-variant-numeric: tabular-nums; text-shadow: 0 2px 4px rgba(10, 8, 20, .5), 0 8px 40px rgba(10, 8, 20, .55); }
+      #year i { display: inline-block; width: 84px; text-align: center; font-style: normal; }
+      #l9 { position: absolute; left: 118px; bottom: 96px; font: 400 150px/1 "Black Han Sans"; color: #fff8ea; text-shadow: 0 2px 4px rgba(10, 8, 20, .5), 0 8px 40px rgba(10, 8, 20, .55); }
+      #l9 span { display: inline-block; width: 146px; }
+      #shade { position: absolute; left: 0; bottom: 0; width: 1920px; height: 420px; z-index: 2; background: linear-gradient(to top, rgba(18, 13, 20, .72), rgba(18, 13, 20, .5) 45%, rgba(18, 13, 20, 0)); }
+      #bar { position: absolute; left: 122px; bottom: 74px; width: 1676px; height: 6px; z-index: 3; background: rgba(255, 248, 234, .3); }
+      #fill { width: 100%; height: 6px; background: #ffb347; transform-origin: 0 50%; }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="46" data-width="1920" data-height="1080">
+      <canvas id="stage" width="1920" height="1080"></canvas>
+      <div id="l1" class="clip line" data-start="0.5" data-duration="3.3" data-track-index="1" style="z-index: 3"><span>새</span> <span>도읍으로</span> <span>정해진</span> <span>들판</span></div>
+      <div id="l2" class="clip line" data-start="4.4" data-duration="3.6" data-track-index="1" style="z-index: 3"><span>한양의</span> <span>큰</span> <span>문이</span> <span>서고</span></div>
+      <div id="l3" class="clip line" data-start="9.0" data-duration="4.0" data-track-index="1" style="z-index: 3"><span>집과</span> <span>길이</span> <span>이어지고</span></div>
+      <div id="l4" class="clip line" data-start="15.0" data-duration="4.0" data-track-index="1" style="z-index: 3"><span>전차가</span> <span>달리기</span> <span>시작했다</span></div>
+      <div id="l5" class="clip line" data-start="22.3" data-duration="3.0" data-track-index="1" style="z-index: 3"><span>많은</span> <span>것이</span> <span>사라진</span> <span>날에도</span></div>
+      <div id="l6" class="clip line" data-start="27.6" data-duration="3.8" data-track-index="1" style="z-index: 3"><span>서울은</span> <span>다시</span> <span>지었고</span></div>
+      <div id="l7" class="clip line" data-start="34.3" data-duration="3.2" data-track-index="1" style="z-index: 3"><span>덮었던</span> <span>물길을</span> <span>되살렸다</span></div>
+      <div id="l8" class="clip line" data-start="39.2" data-duration="6.7" data-track-index="1" style="z-index: 3"><span>육백</span> <span>년째,</span> <span>같은</span> <span>자리에서</span></div>
+      <div id="l9" class="clip" data-start="42.4" data-duration="3.55" data-track-index="2" style="z-index: 3" data-layout-allow-overlap><span>서</span><span>울</span></div>
+      <div id="shade"></div>
+      <div id="year" data-layout-allow-overlap><i>1</i><i>3</i><i>9</i><i>4</i></div>
+      <div id="bar"><div id="fill"></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="46" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // HyperFrames 카탈로그 soft-blur-in 방식: 흐림 → 또렷, 어절마다 차례로
+      for (const [id, at, len] of [["#l1", 0.5, 3.3], ["#l2", 4.4, 3.6], ["#l3", 9.0, 4.0], ["#l4", 15.0, 4.0], ["#l5", 22.3, 3.0], ["#l6", 27.6, 3.8], ["#l7", 34.3, 3.2], ["#l8", 39.2, 0]]) {
+        tl.fromTo(id + " span", { opacity: 0, y: 26, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, stagger: 0.1, ease: "power3.out" }, at);
+        if (len) tl.to(id + " span", { opacity: 0, filter: "blur(12px)", duration: 0.35, ease: "power2.in" }, at + len - 0.38);
+      }
+      // 연도: 3D 장면과 같은 시간표에서 읽는다 (Magic UI Number Ticker 방식)
+      const YEARS = [[0, 1394], [3.4, 1394], [6.8, 1398], [13.2, 1880], [15.2, 1899], [19.6, 1935], [21.2, 1950], [24.4, 1953], [27, 1958], [31, 1985], [33.4, 2003], [35.2, 2005], [38.6, 2026], [46, 2026]];
+      const digits = document.querySelectorAll("#year i"), fill = document.getElementById("fill"), clock = { t: 0 };
+      const showYear = () => {
+        let i = 1; while (i < YEARS.length - 1 && clock.t > YEARS[i][0]) i++;
+        const [a, ya] = YEARS[i - 1], [b, yb] = YEARS[i], y = ya + (yb - ya) * Math.min(1, Math.max(0, (clock.t - a) / (b - a)));
+        String(Math.round(y)).split("").forEach((c, k) => { digits[k].textContent = c; });
+        fill.style.transform = "scaleX(" + ((y - 1394) / 632).toFixed(4) + ")";
+      };
+      tl.fromTo(clock, { t: 0 }, { t: 46, duration: 46, ease: "none", onUpdate: showYear }, 0);
+      tl.to("#year i", { opacity: 0, y: -30, filter: "blur(14px)", duration: 0.45, stagger: 0.06, ease: "power2.in" }, 42);
+      tl.fromTo("#l9 span", { opacity: 0, y: 40, filter: "blur(18px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, stagger: 0.14, ease: "power3.out" }, 42.55);
+      tl.to(["#l8 span", "#l9 span", "#bar", "#shade"], { opacity: 0, duration: 0.7, ease: "power1.in" }, 45.2);
+      showYear();
+      tl.to({}, { duration: 0.01 }, 45.98);
+      window.__timelines["main"] = tl;
+    </script>
+    <script src="assets/js/film.js"></script>
+  </body>
+</html>

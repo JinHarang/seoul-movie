@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>종이로 펼쳐지는 서울</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Black Han Sans"; src: url("assets/fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      @font-face { font-family: "Gowun Batang"; font-weight: 700; src: url("assets/fonts/gowun-batang-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Gowun Batang"; font-weight: 700; src: url("assets/fonts/gowun-batang-korean-700-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3000-318F, U+AC00-D7AF; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #6d4228; }
+      #main { position: relative; width: 1920px; height: 1080px; overflow: hidden; word-break: keep-all; }
+      #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .line { position: absolute; left: 150px; bottom: 118px; font: 700 54px/1 "Gowun Batang"; color: #3a2417; }
+      .strip { display: inline-block; padding: 24px 40px 26px 36px; background: #fbf5e6; border-left: 14px solid #b8382a; filter: drop-shadow(0 10px 12px rgba(30, 14, 4, .42)); }
+      .strip.end { border-left: 0; padding: 24px 44px 26px; }
+      #l6 { left: 0; width: 1920px; text-align: center; bottom: 112px; }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="46.5" data-width="1920" data-height="1080">
+      <canvas id="stage" width="1920" height="1080"></canvas>
+      <div id="l1" class="clip line" data-start="4.6" data-duration="3.9" data-track-index="1" style="z-index: 2"><span class="strip">첫 장, 궁궐의 아침</span></div>
+      <div id="l2" class="clip line" data-start="11.3" data-duration="3.9" data-track-index="1" style="z-index: 2"><span class="strip">둘째 장, 북촌 골목</span></div>
+      <div id="l3" class="clip line" data-start="17.9" data-duration="3.4" data-track-index="1" style="z-index: 2"><span class="strip">셋째 장, 남산의 봄</span></div>
+      <div id="l4" class="clip line" data-start="24" data-duration="3.9" data-track-index="1" style="z-index: 2"><span class="strip">넷째 장, 노을 지는 한강</span></div>
+      <div id="l5" class="clip line" data-start="31" data-duration="3.8" data-track-index="1" style="z-index: 2"><span class="strip">다섯째 장, 서울의 밤</span></div>
+      <div id="l6" class="clip line" data-start="43" data-duration="3.4" data-track-index="1" style="z-index: 2"><span class="strip end">어느 장부터 걸어 볼까요?</span></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="46.5" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // 종이 띠를 왼쪽에서 오른쪽으로 펴고, 다시 왼쪽으로 거둔다
+      for (const [id, at, len] of [["#l1", 4.6, 3.9], ["#l2", 11.3, 3.9], ["#l3", 17.9, 3.4], ["#l4", 24, 3.9], ["#l5", 31, 3.8], ["#l6", 43, 3.4]]) {
+        tl.fromTo(id + " .strip", { clipPath: "inset(-30% 100% -30% -5%)" }, { clipPath: "inset(-30% -5% -30% -5%)", duration: 0.6, ease: "power3.out" }, at);
+        if (id !== "#l6") tl.to(id + " .strip", { clipPath: "inset(-30% 100% -30% -5%)", duration: 0.4, ease: "power2.in" }, at + len - 0.42);
+      }
+      tl.to({}, { duration: 0.01 }, 46.49);
+      window.__timelines["main"] = tl;
+    </script>
+    <script src="assets/js/film.js"></script>
+  </body>
+</html>
